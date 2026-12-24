@@ -84,11 +84,9 @@ nav label:hover{
 #tab-hot:checked ~ nav label[for="tab-hot"],
 #tab-dough:checked ~ nav label[for="tab-dough"],
 #tab-fish:checked ~ nav label[for="tab-fish"],
-#tab-georgian:checked ~ nav label[for="tab-georgian"],
 #tab-sauces:checked ~ nav label[for="tab-sauces"],
 #tab-drinks:checked ~ nav label[for="tab-drinks"],
-#tab-alcohol:checked ~ nav label[for="tab-alcohol"],
-#tab-champagne:checked ~ nav label[for="tab-champagne"]{
+#tab-alcohol:checked ~ nav label[for="tab-alcohol"]{
   background:var(--gold);
   color:#17130c;
   border-color:var(--gold);
@@ -106,11 +104,9 @@ nav label:hover{
 #tab-hot:checked ~ main #hot,
 #tab-dough:checked ~ main #dough,
 #tab-fish:checked ~ main #fish,
-#tab-georgian:checked ~ main #georgian,
 #tab-sauces:checked ~ main #sauces,
 #tab-drinks:checked ~ main #drinks,
-#tab-alcohol:checked ~ main #alcohol,
-#tab-champagne:checked ~ main #champagne{
+#tab-alcohol:checked ~ main #alcohol{
   display:block;
   animation:fade .24s ease;
 }
@@ -120,6 +116,18 @@ nav label:hover{
 h2{text-align:center;color:var(--gold2);font-size:25px;font-weight:400;margin:14px 0 20px}
 h2 small{display:block;font:10px Arial,sans-serif;letter-spacing:.2em;color:var(--muted);margin-top:7px;text-transform:uppercase}
 
+h3.subcat{
+  grid-column:1 / -1;
+  text-align:left;
+  color:var(--gold);
+  font-size:15px;
+  font-weight:400;
+  letter-spacing:.08em;
+  margin:14px 0 4px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--line);
+}
+
 .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .item{
   background:linear-gradient(145deg,#211f1a,#171613);
@@ -128,13 +136,24 @@ h2 small{display:block;font:10px Arial,sans-serif;letter-spacing:.2em;color:var(
   padding:14px;
   min-height:70px;
   display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.item-text{
+  display:flex;
   flex-direction:column;
   justify-content:center;
   gap:5px;
 }
 .ka{font-size:16px;line-height:1.35}
 .en{font:12px Arial,sans-serif;color:var(--gold);line-height:1.35}
-.note{text-align:center;color:var(--muted);font:11px Arial,sans-serif;margin:14px 0 0}
+.price{
+  font:600 15px Arial,sans-serif;
+  color:var(--gold2);
+  white-space:nowrap;
+  flex-shrink:0;
+}
 footer{text-align:center;color:#8f826d;font:10px Arial,sans-serif;letter-spacing:.16em;margin-top:35px;padding-top:20px;border-top:1px solid var(--line)}
 
 @media(max-width:520px){
@@ -161,160 +180,152 @@ footer{text-align:center;color:#8f826d;font:10px Arial,sans-serif;letter-spacing
   <input class="tab-radio" type="radio" name="menu-tab" id="tab-hot">
   <input class="tab-radio" type="radio" name="menu-tab" id="tab-dough">
   <input class="tab-radio" type="radio" name="menu-tab" id="tab-fish">
-  <input class="tab-radio" type="radio" name="menu-tab" id="tab-georgian">
   <input class="tab-radio" type="radio" name="menu-tab" id="tab-sauces">
   <input class="tab-radio" type="radio" name="menu-tab" id="tab-drinks">
   <input class="tab-radio" type="radio" name="menu-tab" id="tab-alcohol">
-  <input class="tab-radio" type="radio" name="menu-tab" id="tab-champagne">
 
   <!-- Category Navigation -->
   <nav id="menuNav" aria-label="Menu categories">
-    <label for="tab-cold">ცივი კერძები</label>
-    <label for="tab-hot">ცხელი კერძები</label>
-    <label for="tab-dough">ცომეული</label>
-    <label for="tab-fish">თევზეული</label>
-    <label for="tab-georgian">ქართული კერძები</label>
-    <label for="tab-sauces">სოუსები</label>
-    <label for="tab-drinks">გამაგრილებელი სასმელი</label>
-    <label for="tab-alcohol">ალკოჰოლური სასმელი</label>
-    <label for="tab-champagne">შამპანური</label>
+    <label for="tab-cold">ცივი კერძები · Cold Dishes</label>
+    <label for="tab-hot">ცხელი კერძები · Hot Dishes</label>
+    <label for="tab-dough">ცომეული · Dough &amp; Flour</label>
+    <label for="tab-fish">თევზეული · Fish</label>
+    <label for="tab-sauces">სოუსები · Sauces</label>
+    <label for="tab-drinks">გამაგრილებელი სასმელები · Soft Drinks</label>
+    <label for="tab-alcohol">ალკოჰოლური სასმელები · Alcoholic Drinks</label>
   </nav>
 
   <main id="menuContent">
-    <!-- ცივი კერძები -->
+    <!-- ცივი კერძები · Cold Dishes -->
     <section id="cold" class="menu-section">
-      <h2>ცივი კერძები<small>Cold dishes</small></h2>
+      <h2>ცივი კერძები · Cold Dishes<small>Cold dishes</small></h2>
       <div class="items">
-        <div class="item"><span class="ka">გლეხური სალათი</span><span class="en">Village Salad</span></div>
-        <div class="item"><span class="ka">იმერული ყველი</span><span class="en">Imeretian Cheese</span></div>
-        <div class="item"><span class="ka">მწნილის ასორტი</span><span class="en">Assorted Pickles</span></div>
-        <div class="item"><span class="ka">მწვანილის ასორტი</span><span class="en">Fresh Herb Platter</span></div>
-        <div class="item"><span class="ka">კარტოფილი ფრი</span><span class="en">French Fries</span></div>
-        <div class="item"><span class="ka">სულგუნი</span><span class="en">Sulguni Cheese</span></div>
-        <div class="item"><span class="ka">შებოლილი ყველი</span><span class="en">Smoked Cheese</span></div>
-        <div class="item"><span class="ka">ცეზარი</span><span class="en">Caesar Salad</span></div>
-        <div class="item"><span class="ka">შეფ-მზარეულის სალათი</span><span class="en">Chef's Salad</span></div>
-        <div class="item"><span class="ka">ფხალის ასორტი</span><span class="en">Assorted Pkhali</span></div>
-        <div class="item"><span class="ka">ქათმის სალათა</span><span class="en">Chicken Salad</span></div>
-        <div class="item"><span class="ka">სულთანსკი</span><span class="en">Sultanski</span></div>
-        <div class="item"><span class="ka">ზეთისხილი</span><span class="en">Olives</span></div>
-        <div class="item"><span class="ka">ბაჟე</span><span class="en">Bazhe (Walnut Sauce)</span></div>
-        <div class="item"><span class="ka">ბადრიჯანი ნიგვზით</span><span class="en">Eggplant with Walnuts</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ბადრიჯანი ნიგვზით</span><span class="en">Eggplant with Walnuts</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ბაჟე</span><span class="en">Bazhe (Walnut Sauce)</span></div><span class="price">7 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">გლეხური სალათი</span><span class="en">Village Salad</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ზეთის ხილი</span><span class="en">Olives</span></div><span class="price">5 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">იმერული ყველი</span><span class="en">Imeretian Cheese</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">მადამბოვარი</span><span class="en">Madame Bovary Salad</span></div><span class="price">15 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">მექსიკური</span><span class="en">Mexican Potatoes</span></div><span class="price">8 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">მწვანილის ასორტი</span><span class="en">Fresh Herb Platter</span></div><span class="price">6 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">მწნილის სალათი / ასორტი</span><span class="en">Pickle Salad / Assorted Pickles</span></div><span class="price">6 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სულგუნი</span><span class="en">Sulguni Cheese</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სულთანსკი</span><span class="en">Sultanski</span></div><span class="price">2 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ფრი</span><span class="en">French Fries</span></div><span class="price">7 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ფხალის ასორტი</span><span class="en">Assorted Pkhali</span></div><span class="price">8 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ქათმის სალათა</span><span class="en">Chicken Salad</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ცეზარი</span><span class="en">Caesar Salad</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">შებოლილი ყველი</span><span class="en">Smoked Cheese</span></div><span class="price">15 ₾</span></div>
       </div>
     </section>
 
-    <!-- ცხელი კერძები -->
+    <!-- ცხელი კერძები · Hot Dishes -->
     <section id="hot" class="menu-section">
-      <h2>ცხელი კერძები<small>Hot dishes</small></h2>
+      <h2>ცხელი კერძები · Hot Dishes<small>Hot dishes</small></h2>
       <div class="items">
-        <div class="item"><span class="ka">ოსტრი</span><span class="en">Ostri (Spicy Beef Stew)</span></div>
-        <div class="item"><span class="ka">ოჯახური</span><span class="en">Ojakhuri</span></div>
-        <div class="item"><span class="ka">სოკო კეცზე</span><span class="en">Mushrooms on a Ketsi</span></div>
-        <div class="item"><span class="ka">სოკო სულგუნით</span><span class="en">Mushrooms with Sulguni</span></div>
-        <div class="item"><span class="ka">ხაშლამა</span><span class="en">Khashlama</span></div>
-        <div class="item"><span class="ka">ხარჩო</span><span class="en">Kharcho</span></div>
-        <div class="item"><span class="ka">ჩქმერული</span><span class="en">Chkmeruli</span></div>
-        <div class="item"><span class="ka">გულიაში</span><span class="en">Goulash</span></div>
-        <div class="item"><span class="ka">კატლეტი</span><span class="en">Meat Cutlet</span></div>
-        <div class="item"><span class="ka">ლობიო</span><span class="en">Georgian Bean Stew</span></div>
-        <div class="item"><span class="ka">მშრალი ღომი</span><span class="en">Ghomi</span></div>
-        <div class="item"><span class="ka">კარტოფილის ბორანო</span><span class="en">Potato Borano</span></div>
-        <div class="item"><span class="ka">ქათმის მწვადი</span><span class="en">Grilled Chicken</span></div>
-        <div class="item"><span class="ka">ნეკნი</span><span class="en">Ribs</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ბორანო</span><span class="en">Borano</span></div><span class="price">20 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სინორი</span><span class="en">Sinori</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">მჭადი</span><span class="en">Mchadi</span></div><span class="price">2 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">გულიაში</span><span class="en">Goulash</span></div><span class="price">8 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">კარტოფილის ბორანო</span><span class="en">Potato Borano</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">კატლეტი</span><span class="en">Meat Cutlet</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ლობიო</span><span class="en">Georgian Bean Stew</span></div><span class="price">6 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">მოხარშული ქათამი</span><span class="en">Boiled Chicken</span></div><span class="price">30 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ნეკნი</span><span class="en">Ribs</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ოჯახური</span><span class="en">Ojakhuri</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ოსტრი</span><span class="en">Ostri (Spicy Beef Stew)</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სოკო კეცზე</span><span class="en">Mushrooms on a Ketsi</span></div><span class="price">8 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სოკო სულგუნით</span><span class="en">Mushrooms with Sulguni</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სოსისი „ივერია“</span><span class="en">Iveria Sausages</span></div><span class="price">6 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ქაბაბი</span><span class="en">Kebab</span></div><span class="price">16 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ღომი</span><span class="en">Ghomi</span></div><span class="price">6 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ხარჩო</span><span class="en">Kharcho</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ხაშლამა</span><span class="en">Khashlama</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ხაშლამა მშრალი</span><span class="en">Dry Khashlama</span></div><span class="price">15 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ჩქმერული</span><span class="en">Chkmeruli</span></div><span class="price">15 ₾</span></div>
+
+        <h3 class="subcat">მწვადი · Barbecue</h3>
+        <div class="item"><div class="item-text"><span class="ka">ქათმის მწვადი</span><span class="en">Chicken Barbecue</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ღორის მწვადი</span><span class="en">Pork Barbecue</span></div><span class="price">12 ₾</span></div>
       </div>
     </section>
 
-    <!-- ცომეული -->
+    <!-- ცომეული · Dough & Flour -->
     <section id="dough" class="menu-section">
-      <h2>ცომეული<small>Dough &amp; Flour Dishes</small></h2>
+      <h2>ცომეული · Dough &amp; Flour<small>Dough &amp; Flour Dishes</small></h2>
       <div class="items">
-        <div class="item"><span class="ka">ხინკალი</span><span class="en">Khinkali</span></div>
-        <div class="item"><span class="ka">იმერული ხაჭაპური</span><span class="en">Imeretian Khachapuri</span></div>
-        <div class="item"><span class="ka">მეგრული ხაჭაპური</span><span class="en">Megrelian Khachapuri</span></div>
-        <div class="item"><span class="ka">მჭადი</span><span class="en">Mchadi</span></div>
-        <div class="item"><span class="ka">აჭარული ხაჭაპური</span><span class="en">Adjarian Khachapuri</span></div>
-        <div class="item"><span class="ka">პიცა</span><span class="en">Pizza</span></div>
-        <div class="item"><span class="ka">სამეფო ხაჭაპური</span><span class="en">Royal Khachapuri</span></div>
-        <div class="item"><span class="ka">კარტოფილის ხინკალი</span><span class="en">Potato Khinkali</span></div>
-        <div class="item"><span class="ka">საქონლის ხინკალი</span><span class="en">Beef Khinkali</span></div>
-        <div class="item"><span class="ka">სამარხვო პიცა</span><span class="en">Lenten Pizza</span></div>
-        <div class="item"><span class="ka">ლობიანი</span><span class="en">Lobiani</span></div>
-        <div class="item"><span class="ka">პური</span><span class="en">Bread</span></div>
+        <h3 class="subcat">ხაჭაპურები · Khachapuri</h3>
+        <div class="item"><div class="item-text"><span class="ka">აჭარული ხაჭაპური</span><span class="en">Adjarian Khachapuri</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">იმერული ხაჭაპური</span><span class="en">Imeretian Khachapuri</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">მეგრული ხაჭაპური</span><span class="en">Megrelian Khachapuri</span></div><span class="price">16 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სამეფო ხაჭაპური</span><span class="en">Royal Khachapuri</span></div><span class="price">18 ₾</span></div>
+
+        <h3 class="subcat">ხინკალი · Khinkali</h3>
+        <div class="item"><div class="item-text"><span class="ka">კარტოფილის ხინკალი</span><span class="en">Potato Khinkali</span></div><span class="price">1,3 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">საქონლის ხინკალი</span><span class="en">Beef Khinkali</span></div><span class="price">2 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ხინკალი</span><span class="en">Khinkali</span></div><span class="price">1,5 ₾</span></div>
+
+        <h3 class="subcat">სხვა ცომეული · Other Dough Dishes</h3>
+        <div class="item"><div class="item-text"><span class="ka">ლობიანი</span><span class="en">Lobiani</span></div><span class="price">8 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">პიცა</span><span class="en">Pizza</span></div><span class="price">15 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სამარხვო პიცა</span><span class="en">Lenten Pizza</span></div><span class="price">15 ₾</span></div>
       </div>
     </section>
 
-    <!-- თევზეული -->
+    <!-- თევზეული · Fish -->
     <section id="fish" class="menu-section">
-      <h2>თევზეული<small>Fish</small></h2>
+      <h2>თევზეული · Fish<small>Fish</small></h2>
       <div class="items">
-        <div class="item"><span class="ka">შემწვარი კალმახი</span><span class="en">Fried Trout</span></div>
+        <div class="item"><div class="item-text"><span class="ka">შემწვარი კალმახი</span><span class="en">Fried Trout</span></div><span class="price">12 ₾</span></div>
       </div>
     </section>
 
-    <!-- ქართული კერძები -->
-    <section id="georgian" class="menu-section">
-      <h2>ქართული კერძები<small>Georgian Specialties</small></h2>
-      <div class="items">
-        <div class="item"><span class="ka">სინორი</span><span class="en">Sinori</span></div>
-        <div class="item"><span class="ka">ბორანო</span><span class="en">Borano</span></div>
-        <div class="item"><span class="ka">ქაბაბი</span><span class="en">Kebab</span></div>
-        <div class="item"><span class="ka">მოხარშული ქათამი</span><span class="en">Boiled Chicken</span></div>
-        <div class="item"><span class="ka">მწვადი</span><span class="en">Georgian Barbecue</span></div>
-        <div class="item"><span class="ka">შაშლიკი</span><span class="en">Shashlik</span></div>
-        <div class="item"><span class="ka">სოსისი „ივერია“</span><span class="en">Iveria Sausages</span></div>
-      </div>
-    </section>
-
-    <!-- სოუსები -->
+    <!-- სოუსები · Sauces -->
     <section id="sauces" class="menu-section">
-      <h2>სოუსები<small>Sauces</small></h2>
+      <h2>სოუსები · Sauces<small>Sauces</small></h2>
       <div class="items">
-        <div class="item"><span class="ka">ტყემალი</span><span class="en">Tkemali Sauce</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ტყემალი</span><span class="en">Tkemali Sauce</span></div><span class="price">2 ₾</span></div>
       </div>
     </section>
 
-    <!-- გამაგრილებელი სასმელი -->
+    <!-- გამაგრილებელი სასმელები · Soft Drinks -->
     <section id="drinks" class="menu-section">
-      <h2>გამაგრილებელი სასმელი<small>Soft Drinks &amp; Water</small></h2>
+      <h2>გამაგრილებელი სასმელები · Soft Drinks<small>Soft Drinks &amp; Water</small></h2>
       <div class="items">
-        <div class="item"><span class="ka">კოკა-კოლა</span><span class="en">Coca-Cola</span></div>
-        <div class="item"><span class="ka">ფანტა</span><span class="en">Fanta</span></div>
-        <div class="item"><span class="ka">პეპსი</span><span class="en">Pepsi</span></div>
-        <div class="item"><span class="ka">ბორჯომი</span><span class="en">Borjomi</span></div>
-        <div class="item"><span class="ka">ნაბეღლავი</span><span class="en">Nabeghlavi</span></div>
-        <div class="item"><span class="ka">ლიკანი</span><span class="en">Likani</span></div>
-        <div class="item"><span class="ka">კოკოტაური</span><span class="en">Kokotauri Mineral Water</span></div>
-        <div class="item"><span class="ka">ლიმონათი</span><span class="en">Lemonade</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ბორჯომი</span><span class="en">Borjomi</span></div><span class="price">3 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">კოკა-კოლა 0.5 ლ</span><span class="en">Coca-Cola 0.5 L</span></div><span class="price">2,5 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">კოკა-კოლა 1 ლ</span><span class="en">Coca-Cola 1 L</span></div><span class="price">4 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ლიმონათი</span><span class="en">Lemonade</span></div><span class="price">4 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ნაბეღლავი</span><span class="en">Nabeghlavi</span></div><span class="price">3 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ნატურალური წვენი</span><span class="en">Natural Juice</span></div><span class="price">6 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ფანტა 0.5 ლ</span><span class="en">Fanta 0.5 L</span></div><span class="price">2,5 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ფანტა 1 ლ</span><span class="en">Fanta 1 L</span></div><span class="price">4 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">წყალი</span><span class="en">Water</span></div><span class="price">3 ₾</span></div>
       </div>
-      <p class="note">ფასები მოგვიანებით დაემატება · Prices will be added later</p>
     </section>
 
-    <!-- ალკოჰოლური სასმელი -->
+    <!-- ალკოჰოლური სასმელები · Alcoholic Drinks -->
     <section id="alcohol" class="menu-section">
-      <h2>ალკოჰოლური სასმელი<small>Alcoholic Drinks</small></h2>
+      <h2>ალკოჰოლური სასმელები · Alcoholic Drinks<small>Alcoholic Drinks</small></h2>
       <div class="items">
-        <div class="item"><span class="ka">ხლებნაია 0.5 ლ</span><span class="en">Khlebnaya 0.5 L</span></div>
-        <div class="item"><span class="ka">ხლებნაია 0.7 ლ</span><span class="en">Khlebnaya 0.7 L</span></div>
-        <div class="item"><span class="ka">ხლებნაია 0.250 ლ</span><span class="en">Khlebnaya 0.250 L</span></div>
-        <div class="item"><span class="ka">ხლებნაია 1 ლ</span><span class="en">Khlebnaya 1 L</span></div>
-        <div class="item"><span class="ka">რაზმერი 0.5 ლ</span><span class="en">Razmer 0.5 L</span></div>
-        <div class="item"><span class="ka">რაზმერი 0.7 ლ</span><span class="en">Razmer 0.7 L</span></div>
-        <div class="item"><span class="ka">რაზმერი 1 ლ</span><span class="en">Razmer 1 L</span></div>
-        <div class="item"><span class="ka">მედოფი 0.5 ლ</span><span class="en">Medoff 0.5 L</span></div>
-        <div class="item"><span class="ka">მედოფი 0.7 ლ</span><span class="en">Medoff 0.7 L</span></div>
-        <div class="item"><span class="ka">მედოფი 1 ლ</span><span class="en">Medoff 1 L</span></div>
-        <div class="item"><span class="ka">გომი ორიგინალი</span><span class="en">Gomi Original</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ღვინო „რქაწითელი“</span><span class="en">Rkatsiteli Wine</span></div><span class="price">6 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ღვინო „ცოლიკაური“</span><span class="en">Tsolikauri Wine</span></div><span class="price">10 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ღვინო „ჩხავერი“</span><span class="en">Chkhaveri Wine</span></div><span class="price">12 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">კონიაკი „სარაჯიშვილი“</span><span class="en">Sarajishvili Cognac</span></div><span class="price">30 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ნემიროფი 0.5 ლ</span><span class="en">Nemiroff 0.5 L</span></div><span class="price">20 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ნემიროფი 0.7 ლ</span><span class="en">Nemiroff 0.7 L</span></div><span class="price">30 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ნემიროფი 1 ლ</span><span class="en">Nemiroff 1 L</span></div><span class="price">40 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">პივა</span><span class="en">Beer</span></div><span class="price">5 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სტალიჩნი 0.5 ლ</span><span class="en">Stolichnaya 0.5 L</span></div><span class="price">25 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სტალიჩნი 0.7 ლ</span><span class="en">Stolichnaya 0.7 L</span></div><span class="price">35 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">სტალიჩნი 1 ლ</span><span class="en">Stolichnaya 1 L</span></div><span class="price">45 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ფინლანდია 0.5 ლ</span><span class="en">Finlandia 0.5 L</span></div><span class="price">30 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ფინლანდია 1 ლ</span><span class="en">Finlandia 1 L</span></div><span class="price">60 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ხლებნაია 0.250 ლ</span><span class="en">Khlebnaya 0.250 L</span></div><span class="price">8 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ხლებნაია 0.5 ლ</span><span class="en">Khlebnaya 0.5 L</span></div><span class="price">15 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ხლებნაია 0.7 ლ</span><span class="en">Khlebnaya 0.7 L</span></div><span class="price">22 ₾</span></div>
+        <div class="item"><div class="item-text"><span class="ka">ხლებნაია 1 ლ</span><span class="en">Khlebnaya 1 L</span></div><span class="price">25 ₾</span></div>
       </div>
-      <p class="note">ფასები მოგვიანებით დაემატება · Prices will be added later</p>
-    </section>
-
-    <!-- შამპანური -->
-    <section id="champagne" class="menu-section">
-      <h2>შამპანური<small>Champagne</small></h2>
-      <div class="items">
-        <div class="item"><span class="ka">შამპანური</span><span class="en">Champagne</span></div>
-      </div>
-      <p class="note">ფასები მოგვიანებით დაემატება · Prices will be added later</p>
     </section>
   </main>
 
